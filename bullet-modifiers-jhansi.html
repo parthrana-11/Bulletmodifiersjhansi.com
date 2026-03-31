@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bullet Modifiers Jhansi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem;
+      --color-bg: #f6f4f0; --color-surface: #fcfbf8; --color-surface-2: #ffffff; --color-surface-offset: #ede9e3; --color-border: #d8d3cb;
+      --color-text: #191715; --color-text-muted: #67635c; --color-text-inverse: #f7f5f2;
+      --color-primary: #9d0d15; --color-primary-hover: #7f0b12; --color-primary-highlight: #efd7d9; --color-secondary: #1f1f22; --color-gold: #b68a2a;
+      --radius-sm: 0.375rem; --radius-md: 0.75rem; --radius-lg: 1rem; --radius-xl: 1.5rem; --radius-full: 9999px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.06); --shadow-md: 0 10px 30px rgba(0,0,0,.10); --shadow-lg: 0 20px 60px rgba(0,0,0,.16);
+      --font-display: 'Orbitron', sans-serif; --font-body: 'Inter', sans-serif;
+    }
+    [data-theme="dark"] {
+      --color-bg: #0d0d10; --color-surface: #141418; --color-surface-2: #1b1b20; --color-surface-offset: #232329; --color-border: #34343b;
+      --color-text: #f1efeb; --color-text-muted: #b4aea7; --color-text-inverse: #0d0d10;
+      --color-primary: #d61b26; --color-primary-hover: #f03a44; --color-primary-highlight: #311417; --color-secondary: #ece7de; --color-gold: #deb04b;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.35); --shadow-md: 0 10px 30px rgba(0,0,0,.38); --shadow-lg: 0 20px 60px rgba(0,0,0,.55);
+    }
+    *,:before,:after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:none;text-size-adjust:none}
+    body{min-height:100dvh;font-family:var(--font-body);font-size:var(--text-base);line-height:1.6;background:radial-gradient(circle at top, rgba(214,27,38,.14), transparent 30%), var(--color-bg);color:var(--color-text)}
+    img,svg{display:block;max-width:100%;height:auto}
+    a{text-decoration:none;color:inherit}
+    button{font:inherit;cursor:pointer;border:none}
+    :focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:var(--radius-sm)}
+    .skip-link{position:absolute;left:-999px;top:var(--space-2);background:var(--color-surface-2);padding:var(--space-3) var(--space-4);z-index:1000}
+    .skip-link:focus{left:var(--space-4)}
+    .container{width:min(1120px, calc(100% - 2rem));margin-inline:auto}
+    .header{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--color-bg) 86%, transparent);backdrop-filter:blur(16px);border-bottom:1px solid color-mix(in srgb, var(--color-text) 12%, transparent)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-4) 0}
+    .brand{display:flex;align-items:center;gap:var(--space-3)}
+    .brand svg{width:44px;height:44px;color:var(--color-primary)}
+    .brand-mark{display:grid;gap:2px}
+    .brand-title{font-family:var(--font-display);font-size:var(--text-sm);letter-spacing:.14em;text-transform:uppercase}
+    .brand-sub{font-size:var(--text-xs);color:var(--color-text-muted);letter-spacing:.08em;text-transform:uppercase}
+    .nav-links{display:flex;align-items:center;gap:var(--space-4);list-style:none}
+    .nav-links a{font-size:var(--text-sm);color:var(--color-text-muted)}
+    .nav-actions{display:flex;align-items:center;gap:var(--space-3)}
+    .theme-toggle,.cart-button{min-width:44px;min-height:44px;border-radius:var(--radius-full);background:var(--color-surface);border:1px solid color-mix(in srgb, var(--color-text) 12%, transparent);color:var(--color-text);display:grid;place-items:center;box-shadow:var(--shadow-sm)}
+    .cart-button{padding:0 var(--space-4);display:flex;gap:var(--space-2);align-items:center;border-radius:var(--radius-full)}
+    .hero{padding:clamp(3rem, 8vw, 6rem) 0 var(--space-12)}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--space-8);align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-3);background:var(--color-primary-highlight);border:1px solid color-mix(in srgb, var(--color-primary) 30%, transparent);border-radius:var(--radius-full);font-size:var(--text-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--color-text)}
+    .hero h1{font-family:var(--font-display);font-size:var(--text-xl);line-height:1.08;letter-spacing:.05em;text-transform:uppercase;max-width:13ch;margin-top:var(--space-4)}
+    .hero p{margin-top:var(--space-4);max-width:56ch;color:var(--color-text-muted)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)}
+    .btn{min-height:48px;padding:0 var(--space-5);border-radius:var(--radius-full);display:inline-flex;align-items:center;justify-content:center;font-weight:600}
+    .btn-primary{background:var(--color-primary);color:var(--color-text-inverse);box-shadow:var(--shadow-md)}
+    .btn-primary:hover{background:var(--color-primary-hover)}
+    .btn-secondary{background:var(--color-surface);border:1px solid color-mix(in srgb, var(--color-text) 12%, transparent);color:var(--color-text)}
+    .hero-card{background:linear-gradient(180deg, color-mix(in srgb, var(--color-surface-2) 88%, transparent), var(--color-surface));border:1px solid color-mix(in srgb, var(--color-text) 12%, transparent);border-radius:var(--radius-xl);padding:var(--space-4);box-shadow:var(--shadow-lg)}
+    .hero-card img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:calc(var(--radius-xl) - var(--space-4));border:1px solid color-mix(in srgb, var(--color-text) 10%, transparent)}
+    .specs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3);margin-top:var(--space-4)}
+    .spec{padding:var(--space-3);background:var(--color-surface-offset);border-radius:var(--radius-md);border:1px solid color-mix(in srgb, var(--color-text) 10%, transparent)}
+    .spec span{display:block;font-size:var(--text-xs);color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.06em}
+    .spec strong{display:block;margin-top:4px;font-size:var(--text-sm)}
+    .section{padding:var(--space-12) 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:var(--space-4);margin-bottom:var(--space-6)}
+    .section-head h2{font-size:var(--text-lg);font-family:var(--font-display);text-transform:uppercase;letter-spacing:.08em}
+    .section-head p{color:var(--color-text-muted);font-size:var(--text-sm)}
+    .product-grid{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:var(--space-6)}
+    .product-card,.trust-card,.cart-panel{background:var(--color-surface);border:1px solid color-mix(in srgb, var(--color-text) 12%, transparent);border-radius:var(--radius-xl);box-shadow:var(--shadow-md)}
+    .product-card{overflow:hidden}
+    .product-media{padding:var(--space-4);background:linear-gradient(180deg, color-mix(in srgb, var(--color-primary) 8%, transparent), transparent)}
+    .product-media img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius-lg)}
+    .product-body{padding:var(--space-6)}
+    .tag{display:inline-flex;padding:var(--space-2) var(--space-3);font-size:var(--text-xs);border-radius:var(--radius-full);background:var(--color-primary-highlight);color:var(--color-text);margin-bottom:var(--space-3)}
+    .product-body h3{font-size:var(--text-lg);line-height:1.2;max-width:22ch}
+    .product-body p{margin-top:var(--space-3);color:var(--color-text-muted)}
+    .price-row{margin-top:var(--space-5);display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);flex-wrap:wrap}
+    .price{display:flex;align-items:end;gap:var(--space-2)}
+    .price strong{font-size:var(--text-lg);color:var(--color-primary)}
+    .price span{font-size:var(--text-xs);color:var(--color-text-muted)}
+    .trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4)}
+    .trust-card{padding:var(--space-5)}
+    .trust-card h3{font-size:var(--text-sm);text-transform:uppercase;letter-spacing:.08em;margin-bottom:var(--space-2)}
+    .trust-card p{font-size:var(--text-sm);color:var(--color-text-muted)}
+    .store-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--space-6);align-items:start}
+    .cart-panel{padding:var(--space-6);position:sticky;top:88px}
+    .cart-panel h3{font-size:var(--text-lg);font-family:var(--font-display);text-transform:uppercase;letter-spacing:.08em}
+    .cart-empty,.cart-item p,.summary-line span:last-child,.summary-note{color:var(--color-text-muted)}
+    .cart-items{display:grid;gap:var(--space-4);margin-top:var(--space-5)}
+    .cart-item{display:grid;grid-template-columns:72px 1fr;gap:var(--space-4);padding-bottom:var(--space-4);border-bottom:1px solid color-mix(in srgb, var(--color-text) 10%, transparent)}
+    .cart-item img{width:72px;height:72px;object-fit:cover;border-radius:var(--radius-md)}
+    .item-top{display:flex;justify-content:space-between;gap:var(--space-3)}
+    .qty-controls{display:flex;align-items:center;gap:var(--space-2);margin-top:var(--space-3)}
+    .qty-controls button{width:36px;height:36px;border-radius:var(--radius-full);background:var(--color-surface-offset);color:var(--color-text)}
+    .summary{display:grid;gap:var(--space-3);margin-top:var(--space-5)}
+    .summary-line{display:flex;justify-content:space-between;gap:var(--space-4)}
+    .summary-total{padding-top:var(--space-4);border-top:1px solid color-mix(in srgb, var(--color-text) 12%, transparent);font-weight:700}
+    .summary-note{font-size:var(--text-xs)}
+    .footer{padding:var(--space-8) 0;border-top:1px solid color-mix(in srgb, var(--color-text) 12%, transparent);margin-top:var(--space-10)}
+    .footer-copy{display:flex;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap;color:var(--color-text-muted);font-size:var(--text-sm)}
+    .mobile-only{display:none}
+    @media (max-width: 900px){
+      .hero-grid,.store-layout,.product-grid,.trust-grid{grid-template-columns:1fr}
+      .cart-panel{position:static}
+    }
+    @media (max-width: 640px){
+      .nav{flex-wrap:wrap}
+      .nav-links{order:3;width:100%;justify-content:space-between}
+      .section-head,.footer-copy{flex-direction:column;align-items:flex-start}
+      .specs{grid-template-columns:1fr}
+      .hero-actions{flex-direction:column}
+      .btn{width:100%}
+      .mobile-only{display:inline-flex}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Bullet Modifiers Jhansi home">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="27" stroke="currentColor" stroke-width="3"></circle>
+          <path d="M18 35h28" stroke="currentColor" stroke-width="5" stroke-linecap="round"></path>
+          <path d="M23 24c3-5 7-7 9-7s6 2 9 7" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+          <path d="M23 43c3 4 7 6 9 6s6-2 9-6" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+        </svg>
+        <span class="brand-mark">
+          <span class="brand-title">Bullet Modifiers Jhansi</span>
+          <span class="brand-sub">Classic parts and lighting upgrades</span>
+        </span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#products">Products</a></li>
+          <li><a href="#store-info">Store Info</a></li>
+          <li><a href="#cart">Cart</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+          <span aria-hidden="true">☀</span>
+        </button>
+        <a class="cart-button" href="#cart" aria-label="Open cart">
+          <span aria-hidden="true">🛒</span>
+          <span id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Red custom lighting for Royal Enfield</span>
+          <h1>Minus headlight styling built for Bullet riders.</h1>
+          <p>Bullet Modifiers Jhansi showcases custom parts for Bullet, Classic, and Electra models. This demo store includes your featured red minus headlight with a sharp product layout, cart controls, and a clean bike-customization look.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#products">Shop now</a>
+            <a class="btn btn-secondary" href="#store-info">Why riders choose us</a>
+          </div>
+        </div>
+        <article class="hero-card" aria-label="Featured product preview">
+          <img src="10.54.03.jpeg" alt="Minus headlight red for Bullet Classic and Electra" width="1000" height="1000" loading="eager" decoding="async">
+          <div class="specs">
+            <div class="spec"><span>Fitment</span><strong>Bullet / Classic / Electra</strong></div>
+            <div class="spec"><span>Style</span><strong>Red minus headlight</strong></div>
+            <div class="spec"><span>Price</span><strong>₹2999</strong></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Featured product</h2>
+            <p>Single-product storefront ready for your catalog to grow later.</p>
+          </div>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-media">
+              <img src="10.54.03.jpeg" alt="Minus headlight red for Bullet, Classic and Electra motorcycles" width="1000" height="1000" loading="lazy" decoding="async">
+            </div>
+            <div class="product-body">
+              <span class="tag">Lighting upgrade</span>
+              <h3>Minus headlight (red) for Bullet / Classic / Electra</h3>
+              <p>Bold red center strip with custom black housing look, designed to give your motorcycle a more aggressive modified style.</p>
+              <div class="price-row">
+                <div class="price">
+                  <strong>₹2999</strong>
+                  <span>per piece</span>
+                </div>
+                <button class="btn btn-primary add-to-cart" data-product-id="minus-headlight-red">Add to cart</button>
+              </div>
+            </div>
+          </article>
+          <section class="cart-panel" id="cart" aria-labelledby="cartTitle">
+            <h3 id="cartTitle">Your cart</h3>
+            <p class="cart-empty" id="cartEmpty">No items added yet.</p>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="summary">
+              <div class="summary-line"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+              <div class="summary-line"><span>Delivery</span><span>To be confirmed</span></div>
+              <div class="summary-line summary-total"><span>Total</span><span id="total">₹0</span></div>
+              <button class="btn btn-primary" id="checkoutBtn" type="button">Proceed to enquiry</button>
+              <p class="summary-note">Demo checkout action: use this layout to connect WhatsApp, phone call, or an order form later.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="store-info">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Store info</h2>
+            <p>Helpful trust points for riders buying customization parts online.</p>
+          </div>
+        </div>
+        <div class="trust-grid">
+          <article class="trust-card">
+            <h3>Bike fitment</h3>
+            <p>This product listing is clearly marked for Bullet, Classic, and Electra compatibility to reduce confusion before ordering.</p>
+          </article>
+          <article class="trust-card">
+            <h3>Secure enquiry</h3>
+            <p>The store can be expanded with direct WhatsApp ordering, COD details, or a full checkout system when you want the next version.</p>
+          </article>
+          <article class="trust-card">
+            <h3>Modifier style</h3>
+            <p>The dark metallic theme, red highlights, and bold typography are tailored to the motorcycle customization category.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-copy">
+      <p>© 2026 Bullet Modifiers Jhansi</p>
+      <p>Built for product display and direct selling enquiries.</p>
+    </div>
+  </footer>
+
+  <script>
+    const products = {
+      'minus-headlight-red': {
+        id: 'minus-headlight-red',
+        name: 'Minus headlight (red) for Bullet / Classic / Electra',
+        price: 2999,
+        image: './assets/minus-headlight-red.jpg'
+      }
+    };
+
+    const state = { cart: [] };
+
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartEmptyEl = document.getElementById('cartEmpty');
+    const cartCountEl = document.getElementById('cartCount');
+    const subtotalEl = document.getElementById('subtotal');
+    const totalEl = document.getElementById('total');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const themeToggle = document.querySelector('[data-theme-toggle]');
+    const root = document.documentElement;
+
+    function formatINR(value) {
+      return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(value);
+    }
+
+    function addToCart(id) {
+      const found = state.cart.find(item => item.id === id);
+      if (found) found.quantity += 1;
+      else state.cart.push({ ...products[id], quantity: 1 });
+      renderCart();
+    }
+
+    function changeQty(id, delta) {
+      const item = state.cart.find(entry => entry.id === id);
+      if (!item) return;
+      item.quantity += delta;
+      if (item.quantity <= 0) {
+        state.cart = state.cart.filter(entry => entry.id !== id);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      if (state.cart.length === 0) {
+        cartEmptyEl.hidden = false;
+        cartItemsEl.innerHTML = '';
+      } else {
+        cartEmptyEl.hidden = true;
+        cartItemsEl.innerHTML = state.cart.map(item => `
+          <article class="cart-item">
+            <img src="${item.image}" alt="${item.name}" width="72" height="72" loading="lazy" decoding="async">
+            <div>
+              <div class="item-top">
+                <strong>${item.name}</strong>
+                <strong>${formatINR(item.price * item.quantity)}</strong>
+              </div>
+              <p>${formatINR(item.price)} each</p>
+              <div class="qty-controls" aria-label="Quantity controls">
+                <button type="button" onclick="changeQty('${item.id}', -1)" aria-label="Decrease quantity">−</button>
+                <span>${item.quantity}</span>
+                <button type="button" onclick="changeQty('${item.id}', 1)" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      const totalCount = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      cartCountEl.textContent = totalCount;
+      subtotalEl.textContent = formatINR(subtotal);
+      totalEl.textContent = formatINR(subtotal);
+    }
+
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+      button.addEventListener('click', () => addToCart(button.dataset.productId));
+    });
+
+    checkoutBtn.addEventListener('click', () => {
+      if (!state.cart.length) {
+        alert('Please add the product to cart first.');
+        return;
+      }
+      const item = state.cart[0];
+      alert(`Order enquiry ready for ${item.quantity} x ${item.name}. Total: ${formatINR(item.quantity * item.price)}`);
+    });
+
+    let currentTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    root.setAttribute('data-theme', currentTheme);
+    function renderThemeIcon() {
+      themeToggle.innerHTML = currentTheme === 'dark' ? '<span aria-hidden="true">☀</span>' : '<span aria-hidden="true">☾</span>';
+      themeToggle.setAttribute('aria-label', currentTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    themeToggle.addEventListener('click', () => {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', currentTheme);
+      renderThemeIcon();
+    });
+    renderThemeIcon();
+    renderCart();
+    window.changeQty = changeQty;
+  </script>
+</body>
+</html>
